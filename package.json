@@ -14,5 +14,8 @@
   },
   "dependencies": {
     "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@netlify/plugin-sitemap": "^0.8.1"
   }
 }

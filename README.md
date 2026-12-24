@@ -22,7 +22,7 @@ performance, accessibility, best practices and SEO on mobile and desktop.
 | `/` | The portfolio: opening, story, case studies, own apps, how I can help, reviews, tools, contact |
 | `/hire`, `/hire/<stack>` | One page per stack (React, Next.js, Angular, Node.js, .NET, AWS) |
 | `/llms.txt`, `/llms-full.txt` | Plain-text profile for AI assistants |
-| `/sitemap.xml`, `/robots.txt` | For search engines |
+| `/sitemap.xml`, `/robots.txt` | For search engines (the sitemap is written by Netlify's sitemap plugin) |
 | `/resume.pdf` | Resume |
 
 ## Project layout

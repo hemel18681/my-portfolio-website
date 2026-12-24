@@ -38,3 +38,10 @@
   from = "/twitter-image"
   to = "/og.jpg"
   status = 301
+
+# The sitemap is written by Netlify's sitemap plugin after each build.
+# Leave the not-found page out of it.
+[[plugins]]
+  package = "@netlify/plugin-sitemap"
+  [plugins.inputs]
+    exclude = ["**/404.html"]
