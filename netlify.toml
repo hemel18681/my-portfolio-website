@@ -5,6 +5,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # The project still has the Next.js plugin from the old site switched on in
+  # Netlify's settings. This site is plain static HTML, so tell it to stand aside.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 # Fingerprinted build files and pictures never change, so browsers can keep them.
 [[headers]]
