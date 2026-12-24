@@ -67,7 +67,7 @@ const page = {
   inLanguage: 'en',
   isPartOf: { '@id': `${base}/#website` },
   mainEntity: { '@id': `${base}/#person` },
-  primaryImageOfPage: { '@type': 'ImageObject', url: `${base}/og.jpg`, width: 1200, height: 630 },
+  primaryImageOfPage: { '@type': 'ImageObject', url: `${base}/og.jpg`, width: '1200', height: '630' },
   dateModified: new Date().toISOString(),
 }
 const jsonLd = [{ '@context': 'https://schema.org', '@graph': [person, website, page] }]
