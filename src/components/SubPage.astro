@@ -1,0 +1,51 @@
+---
+// Shell for the smaller pages (hire pages, 404): same header, colours and type
+// as the home page, with no motion.
+import '../styles/site.css'
+---
+<div class="pf hide-gaps sub">
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <div class="brandrow">
+        <a href="/" class="brand"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7"></rect><path d="M8 18 L13 10 L16 15 L20 9"></path></svg>Asif Uddin Ahmed Hemel</a>
+      </div>
+      <nav class="nav" aria-label="Site">
+        <a href="/#story">Story</a>
+        <a href="/#work">Work</a>
+        <a href="/#own-apps">Apps</a>
+        <a href="/#contact" class="btn btn-p btn-s">Email me</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap sub-main">
+    <slot />
+  </main>
+  <footer class="wrap">
+    <div class="foot">
+      <p style="margin: 0">© 2026 Asif Uddin Ahmed Hemel</p>
+      <p style="margin: 0"><a href="/">Back to the home page</a></p>
+    </div>
+  </footer>
+</div>
+<style is:global>
+  .sub { min-height: 100vh; display: flex; flex-direction: column; }
+  .sub > main, .sub > footer { width: 100%; }
+  .sub-main { flex: 1; padding-top: clamp(56px, 10vw, 120px); padding-bottom: clamp(56px, 10vw, 120px); }
+  .sub-crumb { font-size: 15px; color: #878CB6; margin: 0 0 28px; }
+  .sub-crumb a { color: #B4B9DD; }
+  .sub-h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; font-size: clamp(38px, 6vw, 72px); margin: 0; color: #F4F3FF; max-width: 18ch; }
+  .sub-h1 em { font-style: normal; background: linear-gradient(90deg, #8B6CFF, #F07BC8 50%, #34D3EE); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub-lede { font-size: clamp(18px, 2vw, 21px); color: #B4B9DD; max-width: 62ch; margin: 28px 0 0; }
+  .sub-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .sub-list { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .sub-list a { display: block; padding: 22px 24px; border-radius: 20px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); text-decoration: none; color: #EEF0FF; transition: border-color .3s, transform .3s; }
+  .sub-list a:hover { border-color: rgba(52,211,238,.5); transform: translateY(-2px); }
+  .sub-list strong { display: block; font-size: 19px; font-weight: 600; }
+  .sub-list span { display: block; margin-top: 6px; color: #B4B9DD; font-size: 15px; }
+  @media (max-width: 600px) {
+    .sub-main { text-align: center; }
+    .sub-h1, .sub-lede { margin-left: auto; margin-right: auto; }
+    .sub-cta { justify-content: center; }
+    .sub .foot { justify-content: center; text-align: center; }
+  }
+</style>

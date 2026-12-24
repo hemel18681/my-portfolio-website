@@ -1,69 +1,56 @@
-# Asif Uddin Ahmed Hemel — Portfolio
+# Asif Uddin Ahmed Hemel, portfolio
 
-Personal portfolio of **Asif Uddin Ahmed Hemel**, Senior Software Engineer (4.5+ years). The site presents professional experience, projects, skills, and an AI tools suite.
+Personal portfolio of **Asif Uddin Ahmed Hemel**, senior full-stack engineer in Dhaka.
 
-**Live:** [asifhemel](https://hemel18681.netlify.app/) · **GitHub:** [hemel18681](https://github.com/hemel18681)
+**Live:** [hemel18681.netlify.app](https://hemel18681.netlify.app/) · **GitHub:** [hemel18681](https://github.com/hemel18681)
 
 ## Stack
 
-- Next.js 15 (App Router) + React 19 + TypeScript
-- Tailwind CSS 4
-- Three.js, React Three Fiber, Rapier (3D lanyard)
-- GSAP and Motion
-- Google Gemini (`@google/genai`) for the AI tools API
+- [Astro](https://astro.build) static site: every page is plain HTML with its CSS inlined
+- One small TypeScript file for the motion, the Dhaka clock, the active nav link, copy email and back to top
+- Hand-written CSS animations and inline SVG drawings, no animation libraries
+- Self-hosted Bricolage Grotesque and Geist fonts (Latin only), WebP pictures in several sizes
+- Hosted on Netlify, built from `main`
 
-## What’s on the site
+The home page weighs about 26 KB gzipped before pictures and fonts, and scores 100 in Lighthouse for
+performance, accessibility, best practices and SEO on mobile and desktop.
 
-| Section | Contents |
+## Pages
+
+| Address | What it is |
 | --- | --- |
-| Hero / About | Profile, stats, and intro |
-| Skills | Frontend, backend, cloud, and databases |
-| Experience | Enosis Solutions (Senior + Software Engineer) and Implevista, aligned with the current resume |
-| Projects | Banking, social, asset/file management, and other work |
-| Achievements | Awards, contests, and research |
-| AI Tools | Gemini-powered helpers with an offline fallback when no API key is set |
-| Contact | Email and social links |
-
-Content lives in `lib/data.ts`. Update that file to change roles, projects, or contact details without rewriting layout components.
-
-## Getting started
-
-**Requirements:** Node.js 18+
-
-```bash
-npm install
-cp .env.local.example .env.local
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-Optional Gemini key (from [Google AI Studio](https://aistudio.google.com/apikey)):
-
-```env
-GOOGLE_GENAI_API_KEY=your_key_here
-```
-
-Without a key, the rest of the site still works; AI tools return a “not configured” response.
-
-## Scripts
-
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Dev server with Turbopack |
-| `npm run build` | Production build (`output: 'standalone'`) |
-| `npm start` | Serve the production build |
-| `npm run type-check` | TypeScript check |
+| `/` | The portfolio: opening, story, case studies, own apps, how I can help, reviews, tools, contact |
+| `/hire`, `/hire/<stack>` | One page per stack (React, Next.js, Angular, Node.js, .NET, AWS) |
+| `/llms.txt`, `/llms-full.txt` | Plain-text profile for AI assistants |
+| `/sitemap.xml`, `/robots.txt` | For search engines |
+| `/resume.pdf` | Resume |
 
 ## Project layout
 
 ```
-app/                 # App Router pages, layout, Gemini API route
-components/          # Sections, layout, 3D, and UI
-lib/data.ts          # Profile, experience, projects, skills
-public/              # Images, resume, static assets
+src/content/home.html   # home page markup (from the approved design)
+src/styles/site.css     # design styles and animations
+src/scripts/home.ts     # home page behaviour
+src/pages/              # pages and text endpoints
+src/lib/                # profile data used by the hire pages and llms.txt
+public/img/             # app screenshots and portrait (WebP)
 ```
+
+## Getting started
+
+Requires Node.js 22.12 or newer.
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # writes dist/
+npm run preview  # serves dist/
+```
+
+## Earlier version
+
+The previous Next.js site is kept on the `legacy-nextjs-site` branch.
 
 ## License
 
-Private personal portfolio. All rights reserved.
+Private personal portfolio. All rights reserved. Fonts are under the SIL Open Font License (see `src/assets/fonts`).

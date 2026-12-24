@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro'
+import '../styles/site.css'
+import body from '../content/home.html?raw'
+import { SITE_URL, profile, socialLinks } from '@/lib/data'
+
+const base = SITE_URL.replace(/\/$/, '')
+const title = 'Asif Hemel, I make slow enterprise software fast'
+const description =
+  'Asif Uddin Ahmed Hemel is a senior full-stack engineer in Dhaka, building since July 2021 and moving into AI engineering. Angular, React, Node.js, .NET and AWS. Available now for remote contract or freelance work.'
+
+const person = {
+  '@type': 'Person',
+  '@id': `${base}/#person`,
+  name: profile.name,
+  alternateName: 'Asif Hemel',
+  jobTitle: 'Senior Software Engineer',
+  url: `${base}/`,
+  image: `${base}/img/me-600.webp`,
+  email: `mailto:${profile.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+  worksFor: { '@type': 'Organization', name: 'Enosis Solutions' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'IUBAT' },
+  knowsLanguage: ['Bangla', 'English', 'Hindi'],
+  knowsAbout: ['Angular', 'React', 'Next.js', 'Node.js', 'NestJS', '.NET', 'AWS', 'TypeScript', 'AI engineering'],
+  sameAs: [...socialLinks.map((l) => l.url), 'https://www.fiverr.com/sellers/hemel18681/'],
+}
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${base}/`, name: title, mainEntity: person },
+]
+---
+<Base title={title} description={description} path="/" jsonLd={jsonLd}>
+  <Fragment set:html={body} />
+  <script src="../scripts/home.ts"></script>
+</Base>

@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro'
+import SubPage from '../../components/SubPage.astro'
+import { techPages } from '@/lib/tech-pages'
+import { SITE_URL, profile } from '@/lib/data'
+
+export function getStaticPaths() {
+  return techPages.map((tech) => ({ params: { slug: tech.slug }, props: { tech } }))
+}
+const { tech } = Astro.props
+const base = SITE_URL.replace(/\/$/, '')
+const title = `Hire Top ${tech.role} Freelancer | ${profile.name}`
+const description = `${tech.description} Hire top-rated freelancer ${profile.name} on Upwork, Fiverr, or directly.`
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: `Hire ${tech.role} - ${profile.name}`,
+    description: tech.description,
+    url: `${base}/hire/${tech.slug}`,
+    mainEntity: { '@type': 'Person', name: profile.name, jobTitle: tech.role, url: `${base}/` },
+  },
+]
+---
+<Base title={title} description={description} path={`/hire/${tech.slug}`} jsonLd={jsonLd}>
+  <SubPage>
+    <nav aria-label="Breadcrumb" class="sub-crumb"><a href="/">{profile.name}</a> / <a href="/hire">Hire</a> / {tech.slug}</nav>
+    <h1 class="sub-h1">Looking for a Top <em>{tech.role}</em>?</h1>
+    <p class="sub-lede">
+      {tech.description} I am {profile.name}, a highly rated senior software engineer available for freelance work on Upwork, Fiverr, or directly.
+    </p>
+    <div class="sub-cta">
+      <a href="/#contact" class="btn btn-p">Contact me directly</a>
+      <a href="/#work" class="btn btn-g">View my work</a>
+      <a href="https://www.upwork.com/freelancers/~01a47be791d9dd0b3c" class="btn btn-g">Upwork</a>
+      <a href="https://www.fiverr.com/sellers/hemel18681/" class="btn btn-g">Fiverr</a>
+    </div>
+  </SubPage>
+</Base>
