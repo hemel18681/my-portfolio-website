@@ -5,26 +5,50 @@ import { techPages } from '@/lib/tech-pages'
 import { SITE_URL, profile } from '@/lib/data'
 
 const base = SITE_URL.replace(/\/$/, '')
+const url = `${base}/hire`
 const title = 'Hire Asif Hemel, freelance developer by technology'
 const description =
-  'Hire Asif Uddin Ahmed Hemel for freelance React, Next.js, Angular, Node.js, .NET, AWS, TypeScript, PostgreSQL, React Native, microservices and AI projects.'
+  'Hire Asif Uddin Ahmed Hemel, a senior full-stack engineer in Dhaka, for Node.js, NestJS, AWS, Next.js, React, Angular or .NET work. Remote contract or freelance, available now.'
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Freelance development services by Asif Uddin Ahmed Hemel',
-    itemListElement: techPages.map((p, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: `Freelance ${p.role}`,
-      url: `${base}/hire/${p.slug}`,
-    })),
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${base}/#website` },
+        about: { '@id': `${base}/#person` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
+          { '@type': 'ListItem', position: 2, name: 'Hire', item: url },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        name: `Freelance development services by ${profile.name}`,
+        itemListElement: techPages.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: `Freelance ${p.role}`,
+          url: `${base}/hire/${p.slug}`,
+        })),
+      },
+    ],
   },
 ]
 ---
-<Base title={title} description={description} path="/hire" jsonLd={jsonLd}>
+<Base title={title} description={description} path="/hire" image="/og/hire.jpg" jsonLd={jsonLd}>
   <SubPage>
-    <nav aria-label="Breadcrumb" class="sub-crumb"><a href="/">{profile.name}</a> / Hire</nav>
+    <nav aria-label="Breadcrumb" class="sub-crumb"><a href="/">Home</a> / Hire</nav>
     <h1 class="sub-h1">Hire Asif Hemel by <em>technology</em></h1>
     <p class="sub-lede">{profile.name} is a senior freelance software engineer from {profile.location}. Pick the technology you need to see relevant experience and how to get started.</p>
     <ul class="sub-list">

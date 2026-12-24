@@ -2,7 +2,7 @@
 import '../styles/fonts.css'
 import bricolage from '../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2?url'
 import geist from '../assets/fonts/geist-latin-wght-normal.woff2?url'
-import { SITE_URL, profile, socialLinks } from '@/lib/data'
+import { SITE_URL, profile } from '@/lib/data'
 
 interface Props {
   title: string
@@ -10,11 +10,12 @@ interface Props {
   path?: string
   jsonLd?: Record<string, unknown>[]
   noindex?: boolean
+  image?: string
 }
-const { title, description, path = '/', jsonLd = [], noindex = false } = Astro.props
+const { title, description, path = '/', jsonLd = [], noindex = false, image = '/og.jpg' } = Astro.props
 const base = SITE_URL.replace(/\/$/, '')
 const canonical = base + (path === '/' ? '/' : path)
-const ogImage = `${base}/og.jpg`
+const ogImage = `${base}${image}`
 ---
 <!doctype html>
 <html lang="en">

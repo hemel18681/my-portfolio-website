@@ -3,31 +3,74 @@ import Base from '../layouts/Base.astro'
 import '../styles/site.css'
 import body from '../content/home.html?raw'
 import { SITE_URL, profile, socialLinks } from '@/lib/data'
+import { techPages } from '@/lib/tech-pages'
 
 const base = SITE_URL.replace(/\/$/, '')
-const title = 'Asif Hemel, I make slow enterprise software fast'
+const title = 'Asif Hemel, senior full-stack engineer for hire | Node.js, AWS'
 const description =
-  'Asif Uddin Ahmed Hemel is a senior full-stack engineer in Dhaka, building since July 2021 and moving into AI engineering. Angular, React, Node.js, .NET and AWS. Available now for remote contract or freelance work.'
+  'Asif Uddin Ahmed Hemel is a senior full-stack engineer in Dhaka, building since July 2021. Node.js, NestJS, Angular, React, .NET and AWS. Remote contract or freelance, available now.'
 
+// Structured data for search engines: who this is, and the site itself.
+// Every fact here is also shown on the page.
 const person = {
   '@type': 'Person',
   '@id': `${base}/#person`,
   name: profile.name,
   alternateName: 'Asif Hemel',
-  jobTitle: 'Senior Software Engineer',
+  jobTitle: 'Senior full-stack engineer',
+  description:
+    'Senior full-stack engineer in Dhaka, building since July 2021 and moving into AI engineering.',
   url: `${base}/`,
   image: `${base}/img/me-600.webp`,
   email: `mailto:${profile.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+  nationality: { '@type': 'Country', name: 'Bangladesh' },
   worksFor: { '@type': 'Organization', name: 'Enosis Solutions' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'IUBAT' },
   knowsLanguage: ['Bangla', 'English', 'Hindi'],
-  knowsAbout: ['Angular', 'React', 'Next.js', 'Node.js', 'NestJS', '.NET', 'AWS', 'TypeScript', 'AI engineering'],
-  sameAs: [...socialLinks.map((l) => l.url), 'https://www.fiverr.com/sellers/hemel18681/'],
+  knowsAbout: ['Angular', 'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', '.NET', 'ASP.NET Core', 'AWS', 'PostgreSQL', 'MongoDB', 'Kotlin', 'SwiftUI', 'AI engineering', 'LLM APIs'],
+  sameAs: socialLinks.map((l) => l.url),
+  // "How I can help you" on the page, plus one service per hire page.
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'How I can help you',
+    itemListElement: [
+      ['Make a slow app fast', "I find what's slowing your Angular, React or .NET app, fix it, and show you the before and after numbers."],
+      ['Move an old system forward', 'Framework upgrades, database migrations and rebuilt screens for systems that have grown hard to change.'],
+      ['Build a product end to end', 'From the first screen to AWS: web apps, dashboards, and native Android and iPhone apps.'],
+    ]
+      .map(([name, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description: d } }))
+      .concat(
+        techPages.map((t) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: `${t.role} for hire`, serviceType: t.serviceType, url: `${base}/hire/${t.slug}` },
+        })),
+      ),
+  },
 }
-const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${base}/`, name: title, mainEntity: person },
-]
+const website = {
+  '@type': 'WebSite',
+  '@id': `${base}/#website`,
+  url: `${base}/`,
+  name: 'Asif Uddin Ahmed Hemel',
+  alternateName: 'Asif Hemel',
+  description,
+  inLanguage: 'en',
+  publisher: { '@id': `${base}/#person` },
+}
+const page = {
+  '@type': 'ProfilePage',
+  '@id': `${base}/#profilepage`,
+  url: `${base}/`,
+  name: title,
+  description,
+  inLanguage: 'en',
+  isPartOf: { '@id': `${base}/#website` },
+  mainEntity: { '@id': `${base}/#person` },
+  primaryImageOfPage: { '@type': 'ImageObject', url: `${base}/og.jpg`, width: 1200, height: 630 },
+  dateModified: new Date().toISOString(),
+}
+const jsonLd = [{ '@context': 'https://schema.org', '@graph': [person, website, page] }]
 ---
 <Base title={title} description={description} path="/" jsonLd={jsonLd}>
   <Fragment set:html={body} />

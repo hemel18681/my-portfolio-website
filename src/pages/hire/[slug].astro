@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import SubPage from '../../components/SubPage.astro'
-import { techPages } from '@/lib/tech-pages'
+import { techPages, faqs } from '@/lib/tech-pages'
 import { SITE_URL, profile } from '@/lib/data'
 
 export function getStaticPaths() {
@@ -9,31 +9,99 @@ export function getStaticPaths() {
 }
 const { tech } = Astro.props
 const base = SITE_URL.replace(/\/$/, '')
-const title = `Hire Top ${tech.role} Freelancer | ${profile.name}`
-const description = `${tech.description} Hire top-rated freelancer ${profile.name} on Upwork, Fiverr, or directly.`
+const url = `${base}/hire/${tech.slug}`
+const others = techPages.filter((t) => t.slug !== tech.slug)
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: `Hire ${tech.role} - ${profile.name}`,
-    description: tech.description,
-    url: `${base}/hire/${tech.slug}`,
-    mainEntity: { '@type': 'Person', name: profile.name, jobTitle: tech.role, url: `${base}/` },
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: tech.title,
+        description: tech.description,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${base}/#website` },
+        about: { '@id': `${base}/#person` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+        mainEntity: { '@id': `${url}#service` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
+          { '@type': 'ListItem', position: 2, name: 'Hire', item: `${base}/hire` },
+          { '@type': 'ListItem', position: 3, name: tech.role, item: url },
+        ],
+      },
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        name: `${tech.role} for hire`,
+        serviceType: tech.serviceType,
+        description: tech.description,
+        url,
+        provider: {
+          '@type': 'Person',
+          '@id': `${base}/#person`,
+          name: profile.name,
+          alternateName: 'Asif Hemel',
+          url: `${base}/`,
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
   },
 ]
 ---
-<Base title={title} description={description} path={`/hire/${tech.slug}`} jsonLd={jsonLd}>
+<Base title={tech.title} description={tech.description} path={`/hire/${tech.slug}`} image={`/og/hire-${tech.slug}.jpg`} jsonLd={jsonLd}>
   <SubPage>
-    <nav aria-label="Breadcrumb" class="sub-crumb"><a href="/">{profile.name}</a> / <a href="/hire">Hire</a> / {tech.slug}</nav>
-    <h1 class="sub-h1">Looking for a Top <em>{tech.role}</em>?</h1>
-    <p class="sub-lede">
-      {tech.description} I am {profile.name}, a highly rated senior software engineer available for freelance work on Upwork, Fiverr, or directly.
-    </p>
+    <nav aria-label="Breadcrumb" class="sub-crumb"><a href="/">Home</a> / <a href="/hire">Hire</a> / {tech.role}</nav>
+    <h1 class="sub-h1">{tech.h1[0]}<em>{tech.h1[1]}</em></h1>
+    <p class="sub-lede">{tech.lede}</p>
     <div class="sub-cta">
-      <a href="/#contact" class="btn btn-p">Contact me directly</a>
-      <a href="/#work" class="btn btn-g">View my work</a>
-      <a href="https://www.upwork.com/freelancers/~01a47be791d9dd0b3c" class="btn btn-g">Upwork</a>
-      <a href="https://www.fiverr.com/sellers/hemel18681/" class="btn btn-g">Fiverr</a>
+      <a href="/#contact" class="btn btn-p">Email me</a>
+      <a href="https://www.upwork.com/freelancers/~01a47be791d9dd0b3c" class="btn btn-g">Hire on Upwork</a>
+      <a href="https://www.fiverr.com/sellers/hemel18681/" class="btn btn-g">Hire on Fiverr</a>
     </div>
+
+    <section class="sub-sec" aria-labelledby="builds">
+      <h2 id="builds" class="sub-h2">What I build</h2>
+      <ul class="sub-ticks">
+        {tech.builds.map((b) => <li>{b}</li>)}
+      </ul>
+    </section>
+
+    <section class="sub-sec" aria-labelledby="proof">
+      <h2 id="proof" class="sub-h2">Work that shows it</h2>
+      <ul class="sub-proof">
+        {tech.proof.map((p) => <li><a href={p.href}>{p.text}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="sub-sec" aria-labelledby="facts">
+      <h2 id="facts" class="sub-h2">Working with me</h2>
+      <dl class="sub-faq">
+        {faqs.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="sub-sec" aria-labelledby="more">
+      <h2 id="more" class="sub-h2">Hiring for another stack?</h2>
+      <ul class="sub-chips">
+        {others.map((t) => <li><a href={`/hire/${t.slug}`}>{t.role}</a></li>)}
+      </ul>
+    </section>
   </SubPage>
 </Base>

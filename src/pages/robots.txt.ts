@@ -3,9 +3,14 @@ import { SITE_URL } from '@/lib/data'
 
 // Search engines and AI assistants are all welcome.
 const AI_AND_SEARCH_BOTS = [
-  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai',
-  'Google-Extended', 'GoogleOther', 'PerplexityBot', 'Perplexity-User', 'Bingbot', 'Applebot', 'Applebot-Extended',
-  'DuckDuckBot', 'cohere-ai', 'Meta-ExternalAgent', 'Bytespider', 'CCBot',
+  // Search engines
+  'Googlebot', 'Bingbot', 'DuckDuckBot', 'Applebot',
+  // AI assistants and their search
+  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User',
+  'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai',
+  'Google-Extended', 'GoogleOther',
+  'PerplexityBot', 'Perplexity-User',
+  'Applebot-Extended', 'cohere-ai', 'Meta-ExternalAgent', 'Bytespider', 'CCBot',
 ]
 
 export const GET: APIRoute = () => {
@@ -19,7 +24,6 @@ export const GET: APIRoute = () => {
     'Allow: /llms.txt',
     'Allow: /llms-full.txt',
     '',
-    `Host: ${base}`,
     `Sitemap: ${base}/sitemap.xml`,
     '',
   ].join('\n')

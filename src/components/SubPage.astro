@@ -42,7 +42,25 @@ import '../styles/site.css'
   .sub-list a:hover { border-color: rgba(52,211,238,.5); transform: translateY(-2px); }
   .sub-list strong { display: block; font-size: 19px; font-weight: 600; }
   .sub-list span { display: block; margin-top: 6px; color: #B4B9DD; font-size: 15px; }
+  .sub-sec { margin-top: clamp(56px, 8vw, 88px); max-width: 860px; }
+  .sub-h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; font-size: clamp(26px, 3vw, 34px); margin: 0 0 22px; color: #F4F3FF; }
+  .sub-ticks, .sub-proof { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .sub-ticks li { position: relative; padding-left: 26px; color: #D4D8F2; }
+  .sub-ticks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #8B6CFF, #34D3EE); }
+  .sub-proof a { display: block; padding: 16px 20px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); color: #EEF0FF; text-decoration: none; transition: border-color .3s; }
+  .sub-proof a:hover { border-color: rgba(52,211,238,.5); }
+  .sub-faq { margin: 0; display: grid; gap: 18px; }
+  .sub-faq dt { font-weight: 600; color: #EEF0FF; }
+  .sub-faq dd { margin: 4px 0 0; color: #B4B9DD; }
+  .sub-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .sub-chips a { display: inline-flex; min-height: 44px; align-items: center; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: #EEF0FF; text-decoration: none; font-weight: 500; }
+  .sub-chips a:hover { border-color: rgba(52,211,238,.5); }
   @media (max-width: 600px) {
+    .sub-sec { margin-left: auto; margin-right: auto; }
+    .sub-ticks { justify-items: center; }
+    .sub-ticks li { padding-left: 0; }
+    .sub-ticks li::before { position: static; display: inline-block; margin-right: 10px; vertical-align: 1px; }
+    .sub-chips { justify-content: center; }
     .sub-main { text-align: center; }
     .sub-h1, .sub-lede { margin-left: auto; margin-right: auto; }
     .sub-cta { justify-content: center; }

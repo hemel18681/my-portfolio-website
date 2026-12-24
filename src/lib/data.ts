@@ -26,9 +26,10 @@ export const profile = {
   resumeUrl: '/resume.pdf',
 }
 
+// The profiles linked from the site's contact section.
 export const socialLinks = [
-  { name: 'GitHub', url: 'https://github.com/hemel18681', icon: 'github' },
-  { name: 'LinkedIn', url: 'https://linkedin.com/in/hemel18681', icon: 'linkedin' },
-  { name: 'Upwork', url: 'https://www.upwork.com/freelancers/~01a47be791d9dd0b3c', icon: 'upwork' },
-  { name: 'Facebook', url: 'https://www.facebook.com/hemel18681', icon: 'facebook' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/hemel18681/' },
+  { name: 'GitHub', url: 'https://github.com/hemel18681' },
+  { name: 'Upwork', url: 'https://www.upwork.com/freelancers/~01a47be791d9dd0b3c' },
+  { name: 'Fiverr', url: 'https://www.fiverr.com/sellers/hemel18681/' },
 ]
