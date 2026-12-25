@@ -29,6 +29,12 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 # Addresses from the old site that no longer exist.
+# The old site's photos (transparent PNG-style cutouts that Google shows on white)
+[[redirects]]
+  from = "/assets/images/*"
+  to = "/img/hemel-1200.jpg"
+  status = 301
+
 [[redirects]]
   from = "/opengraph-image"
   to = "/og.jpg"

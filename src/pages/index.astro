@@ -21,7 +21,13 @@ const person = {
   description:
     'Senior full-stack engineer in Dhaka, building since July 2021 and moving into AI engineering.',
   url: `${base}/`,
-  image: `${base}/img/me-600.webp`,
+  image: {
+    '@type': 'ImageObject',
+    url: `${base}/img/hemel-1200.jpg`,
+    width: '1200',
+    height: '1200',
+    caption: 'Asif Uddin Ahmed Hemel',
+  },
   email: `mailto:${profile.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
   nationality: { '@type': 'Country', name: 'Bangladesh' },
@@ -67,7 +73,7 @@ const page = {
   inLanguage: 'en',
   isPartOf: { '@id': `${base}/#website` },
   mainEntity: { '@id': `${base}/#person` },
-  primaryImageOfPage: { '@type': 'ImageObject', url: `${base}/og.jpg`, width: '1200', height: '630' },
+  primaryImageOfPage: { '@type': 'ImageObject', url: `${base}/img/hemel-1200.jpg`, width: '1200', height: '1200' },
   dateModified: new Date().toISOString(),
 }
 const jsonLd = [{ '@context': 'https://schema.org', '@graph': [person, website, page] }]
