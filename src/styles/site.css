@@ -623,3 +623,5 @@ section[id],article[id]{scroll-margin-top:90px}
 
 /* site build: pictures carry width/height for layout stability, CSS sets their shape */
 .shot{height:auto}
+/* site build: on phones the footer lines sit centred like the rest of the page */
+@media (max-width:600px){.foot{justify-content:center;text-align:center}}

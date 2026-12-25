@@ -29,10 +29,26 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 # Addresses from the old site that no longer exist.
+# Photo files renamed after the person on Dec 25
+[[redirects]]
+  from = "/img/hemel-1200.jpg"
+  to = "/img/asif-hemel-1200.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/img/me-600.webp"
+  to = "/img/asif-hemel-600.webp"
+  status = 301
+
+[[redirects]]
+  from = "/img/me-360.webp"
+  to = "/img/asif-hemel-360.webp"
+  status = 301
+
 # The old site's photos (transparent PNG-style cutouts that Google shows on white)
 [[redirects]]
   from = "/assets/images/*"
-  to = "/img/hemel-1200.jpg"
+  to = "/img/asif-hemel-1200.jpg"
   status = 301
 
 [[redirects]]

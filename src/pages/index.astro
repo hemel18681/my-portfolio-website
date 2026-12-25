@@ -6,9 +6,9 @@ import { SITE_URL, profile, socialLinks } from '@/lib/data'
 import { techPages } from '@/lib/tech-pages'
 
 const base = SITE_URL.replace(/\/$/, '')
-const title = 'Asif Hemel, senior full-stack engineer for hire | Node.js, AWS'
+const title = 'Asif Hemel (hemel18681), senior full-stack engineer for hire'
 const description =
-  'Asif Uddin Ahmed Hemel is a senior full-stack engineer in Dhaka, building since July 2021. Node.js, NestJS, Angular, React, .NET and AWS. Remote contract or freelance, available now.'
+  'Asif Uddin Ahmed Hemel (hemel18681) is a senior full-stack engineer in Dhaka, building since July 2021. Node.js, NestJS, Angular, React, .NET and AWS. Remote contract or freelance, available now.'
 
 // Structured data for search engines: who this is, and the site itself.
 // Every fact here is also shown on the page.
@@ -16,14 +16,14 @@ const person = {
   '@type': 'Person',
   '@id': `${base}/#person`,
   name: profile.name,
-  alternateName: 'Asif Hemel',
+  alternateName: ['Asif Hemel', 'hemel18681'],
   jobTitle: 'Senior full-stack engineer',
   description:
     'Senior full-stack engineer in Dhaka, building since July 2021 and moving into AI engineering.',
   url: `${base}/`,
   image: {
     '@type': 'ImageObject',
-    url: `${base}/img/hemel-1200.jpg`,
+    url: `${base}/img/asif-hemel-1200.jpg`,
     width: '1200',
     height: '1200',
     caption: 'Asif Uddin Ahmed Hemel',
@@ -59,7 +59,7 @@ const website = {
   '@id': `${base}/#website`,
   url: `${base}/`,
   name: 'Asif Uddin Ahmed Hemel',
-  alternateName: 'Asif Hemel',
+  alternateName: ['Asif Hemel', 'hemel18681'],
   description,
   inLanguage: 'en',
   publisher: { '@id': `${base}/#person` },
@@ -73,7 +73,7 @@ const page = {
   inLanguage: 'en',
   isPartOf: { '@id': `${base}/#website` },
   mainEntity: { '@id': `${base}/#person` },
-  primaryImageOfPage: { '@type': 'ImageObject', url: `${base}/img/hemel-1200.jpg`, width: '1200', height: '1200' },
+  primaryImageOfPage: { '@type': 'ImageObject', url: `${base}/img/asif-hemel-1200.jpg`, width: '1200', height: '1200' },
   dateModified: new Date().toISOString(),
 }
 const jsonLd = [{ '@context': 'https://schema.org', '@graph': [person, website, page] }]
