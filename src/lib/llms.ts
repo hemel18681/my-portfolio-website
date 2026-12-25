@@ -14,10 +14,9 @@ interface App {
   name: string
   about: string
   site: string
-  code?: string
 }
 
-/** "Apps I build on my own", in the order the site shows them. Code links only where the site shows one. */
+/** "Apps I build on my own", in the order the site shows them. */
 export const apps: App[] = [
   { name: 'Kinora', about: 'IPTV player for Android phones and TVs in Kotlin, an iPhone app in SwiftUI, and a Next.js site.', site: 'https://kinora-iptv.vercel.app' },
   { name: 'Coin Slice', about: 'Private expense tracker for Android and iPhone, native in Kotlin with Compose and in SwiftUI. Spending, accounts, cards, loans and investments, with an encrypted backup to your own Google Drive.', site: 'https://coin-slice.vercel.app' },
@@ -25,11 +24,11 @@ export const apps: App[] = [
   { name: 'Stackbook', about: 'Windows app for keeping project keys, commands and notes in encrypted vaults, built with Tauri.', site: 'https://stackbook-app.vercel.app' },
   { name: 'Epoch AI Learning', about: 'Study site for a 36-week plan to move into AI engineering, with a lesson path, weekly tasks and progress that stays in your browser. Built with Next.js 15.', site: 'https://epoch-ai-learning.vercel.app' },
   { name: 'Railway Chronicles', about: 'A scrolling story of Bangladesh Railway, from its start in 1862 to a look ahead at 2041.', site: 'https://railway-chronicles.vercel.app' },
-  { name: 'Docent', about: 'AI chatbot that answers questions from your documents and shows the passage each answer came from. NestJS, Next.js and Postgres with pgvector.', site: 'https://docent-ai-demo.vercel.app', code: 'https://github.com/hemel18681/docent' },
-  { name: 'Kickstand', about: 'SaaS starter kit with sign-up, teams, roles and Stripe billing, ready to build a product on. NestJS, Next.js and Postgres.', site: 'https://kickstand-demo.vercel.app', code: 'https://github.com/hemel18681/kickstand' },
-  { name: 'Slotted', about: 'Booking app for appointments. Customers pick a service, a person and a time, and the team runs the day from a calendar.', site: 'https://slotted-booking-demo.vercel.app', code: 'https://github.com/hemel18681/slotted' },
-  { name: 'Gleaner', about: 'Tracks prices and stock on websites and sends an alert to Slack or Discord when something changes.', site: 'https://gleaner-demo.vercel.app', code: 'https://github.com/hemel18681/gleaner' },
-  { name: 'Waybill', about: 'Event-driven order system on AWS with API Gateway, SQS, SNS and Lambda, set up with Terraform.', site: 'https://waybill-orders-demo.vercel.app', code: 'https://github.com/hemel18681/waybill' },
+  { name: 'Docent', about: 'AI chatbot that answers questions from your documents and shows the passage each answer came from. NestJS, Next.js and Postgres with pgvector.', site: 'https://docent-ai-demo.vercel.app' },
+  { name: 'Kickstand', about: 'SaaS starter kit with sign-up, teams, roles and Stripe billing, ready to build a product on. NestJS, Next.js and Postgres.', site: 'https://kickstand-demo.vercel.app' },
+  { name: 'Slotted', about: 'Booking app for appointments. Customers pick a service, a person and a time, and the team runs the day from a calendar.', site: 'https://slotted-booking-demo.vercel.app' },
+  { name: 'Gleaner', about: 'Tracks prices and stock on websites and sends an alert to Slack or Discord when something changes.', site: 'https://gleaner-demo.vercel.app' },
+  { name: 'Waybill', about: 'Event-driven order system on AWS with API Gateway, SQS, SNS and Lambda, set up with Terraform.', site: 'https://waybill-orders-demo.vercel.app' },
 ]
 
 interface Case {
@@ -132,7 +131,7 @@ const hireLinks = () => techPages.map((p) => `- [${p.role}](${base}/hire/${p.slu
 
 const appLines = () =>
   apps
-    .map((a) => `- [${a.name}](${a.site}): ${a.about}${a.code ? ` Code: ${a.code}` : ''}`)
+    .map((a) => `- [${a.name}](${a.site}): ${a.about}`)
     .join('\n')
 
 const header = () => `# ${profile.name}

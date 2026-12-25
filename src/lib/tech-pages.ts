@@ -82,7 +82,7 @@ export const techPages: TechPage[] = [
     description:
       'Hire Asif Hemel for NestJS back ends with Postgres: APIs, auth, teams and billing, AI features with pgvector. Senior full-stack engineer, remote contract or freelance, available now.',
     h1: ['Hire a ', 'NestJS developer'],
-    lede: 'I build NestJS back ends with Postgres, paired with Next.js front ends, and ship them live. Two of my own products show the whole stack with their code public.',
+    lede: 'I build NestJS back ends with Postgres, paired with Next.js front ends, and ship them live. Two of my own products show the whole stack, live.',
     builds: [
       'NestJS APIs with Postgres',
       'Sign-up, teams, roles and billing for SaaS products',
@@ -92,7 +92,6 @@ export const techPages: TechPage[] = [
     proof: [
       { text: 'Docent: AI chatbot that answers from your documents and shows the source passage (NestJS, Next.js, Postgres with pgvector)', href: 'https://docent-ai-demo.vercel.app' },
       { text: 'Kickstand: SaaS starter kit with sign-up, teams, roles and Stripe billing (NestJS, Next.js, Postgres)', href: 'https://kickstand-demo.vercel.app' },
-      { text: 'Code for both on GitHub', href: 'https://github.com/hemel18681' },
     ],
     serviceType: 'NestJS back-end development',
     keywords: ['NestJS developer', 'hire NestJS developer', 'NestJS Postgres', 'remote NestJS developer'],
@@ -136,7 +135,7 @@ export const techPages: TechPage[] = [
     proof: [
       { text: 'Epoch AI Learning: study site for a 36-week AI engineering plan, built with Next.js 15', href: 'https://epoch-ai-learning.vercel.app' },
       { text: 'Kinora: IPTV player with a Next.js site', href: 'https://kinora-iptv.vercel.app' },
-      { text: 'Docent and Kickstand: NestJS, Next.js and Postgres, code public', href: '/#own-apps' },
+      { text: 'Docent and Kickstand: NestJS, Next.js and Postgres', href: '/#own-apps' },
     ],
     serviceType: 'Next.js web development',
     keywords: ['Next.js developer', 'hire Next.js developer', 'freelance Next.js developer', 'remote Next.js developer'],
@@ -156,7 +155,7 @@ export const techPages: TechPage[] = [
       'Node.js or NestJS back ends behind them',
     ],
     proof: [
-      { text: 'Docent and Kickstand: Next.js front ends on NestJS and Postgres, code public', href: '/#own-apps' },
+      { text: 'Docent and Kickstand: Next.js front ends on NestJS and Postgres', href: '/#own-apps' },
       { text: 'Epoch AI Learning, built with Next.js 15', href: 'https://epoch-ai-learning.vercel.app' },
       work,
     ],
