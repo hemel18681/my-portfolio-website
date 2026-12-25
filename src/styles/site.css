@@ -378,47 +378,47 @@ section[id],article[id]{scroll-margin-top:90px}
 .pf:not(.go) .replay{display:none}
 
 /* the sequence: plays when the page opens, and again from Replay intro */
-.go .me.play .hello span{animation:hl .7s var(--e) calc(var(--i)*45ms + .1s) both}
+.go .me.play .hello span{animation:hl .29s var(--e) calc(var(--i)*20ms + .05s) both}
 @keyframes hl{from{opacity:0;transform:translateY(.6em) rotate(8deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.go .me.play .nl::before{animation:blk 1s cubic-bezier(.77,0,.18,1) .45s both}
-.go .me.play .nl+.nl::before{animation-delay:.75s}
+.go .me.play .nl::before{animation:blk .42s cubic-bezier(.77,0,.18,1) .12s both}
+.go .me.play .nl+.nl::before{animation-delay:.2s}
 @keyframes blk{0%{transform:scaleX(0);transform-origin:0 50%}48%{transform:scaleX(1);transform-origin:0 50%}52%{transform:scaleX(1);transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
-.go .me.play .nw{animation:nin 1s cubic-bezier(.2,.9,.2,1) .95s both}
-.go .me.play .nl+.nl .nw{animation-delay:1.25s}
+.go .me.play .nw{animation:nin .42s cubic-bezier(.2,.9,.2,1) .26s both}
+.go .me.play .nl+.nl .nw{animation-delay:.34s}
 @keyframes nin{0%{opacity:0;transform:translateX(-.08em);letter-spacing:.02em}1%{opacity:1}100%{opacity:1;transform:none;letter-spacing:-.055em}}
-.go .me.play .ndot{animation:drop .9s cubic-bezier(.3,1.6,.5,1) 1.9s both,beat 3s ease-in-out 3.2s infinite}
+.go .me.play .ndot{animation:drop .38s cubic-bezier(.3,1.6,.5,1) .51s both,beat 3s ease-in-out .86s infinite}
 @keyframes drop{0%{transform:translateY(-1.4em) scale(.4);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
-.go .me.play .ndot::after{animation:ripple 2.4s ease-out 2.5s infinite}
+.go .me.play .ndot::after{animation:ripple 2.4s ease-out .67s infinite}
 @keyframes ripple{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(3.4);opacity:0}}
-.go .me.vis .nw::after{animation:shine 7s ease-in-out 3.4s infinite}
-.go .me.vis .nl+.nl .nw::after{animation-delay:3.7s}
+.go .me.vis .nw::after{animation:shine 7s ease-in-out .92s infinite}
+.go .me.vis .nl+.nl .nw::after{animation-delay:1s}
 @keyframes shine{0%{background-position:120% 0}22%,100%{background-position:-20% 0}}
-.go .me.play .turn{animation:up 1s var(--e) 2s both}
-.go .me.play .me-sub{animation:up 1s var(--e) 2.2s both}
-.go .me.play .cta{animation:up 1s var(--e) 2.4s both}
+.go .me.play .turn{animation:up .42s var(--e) .54s both}
+.go .me.play .me-sub{animation:up .42s var(--e) .59s both}
+.go .me.play .cta{animation:up .42s var(--e) .65s both}
 @keyframes up{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.go .me .rot>span{animation:rot 12s cubic-bezier(.7,0,.2,1) calc(var(--k)*3s + 2.2s) infinite both}
+.go .me .rot>span{animation:rot 12s cubic-bezier(.7,0,.2,1) calc(var(--k)*3s + .7s) infinite both}
 @keyframes rot{0%{transform:translateY(110%) skewY(6deg);opacity:0;filter:blur(6px)}5%,23%{transform:none;opacity:1;filter:none}28%,100%{transform:translateY(-110%) skewY(-6deg);opacity:0;filter:blur(6px)}}
-.go .me.play .arch{animation:iris 1.6s cubic-bezier(.77,0,.18,1) .6s both,spin 9s linear 2.2s infinite}
+.go .me.play .arch{animation:iris .67s cubic-bezier(.77,0,.18,1) .16s both,spin 9s linear .59s infinite}
 @keyframes iris{from{clip-path:circle(0% at 50% 45%)}to{clip-path:circle(90% at 50% 45%)}}
 @keyframes spin{to{--ang:360deg}}
-.go .me.play .me-img{animation:zoomin 2.6s cubic-bezier(.2,.8,.2,1) .6s both}
-@keyframes zoomin{from{transform:scale(1.35);filter:grayscale(1) brightness(.55)}to{transform:none;filter:none}}
-.go .me.play .leak{animation:leak 7s ease-in-out 2.2s infinite}
+.go .me.play .me-img{animation:zoomin 1.09s cubic-bezier(.2,.8,.2,1) .16s both}
+@keyframes zoomin{from{transform:scale(1.2);filter:grayscale(.6) brightness(.75)}to{transform:none;filter:none}}
+.go .me.play .leak{animation:leak 7s ease-in-out .59s infinite}
 @keyframes leak{0%{transform:translateX(-70%)}25%,100%{transform:translateX(70%)}}
-.go .me.play .ring path{stroke-dasharray:1;animation:draw 1.4s cubic-bezier(.6,0,.2,1) 1.6s both}
-.go .me.play .ring-front path{animation-delay:1.9s}
+.go .me.play .ring path{stroke-dasharray:1;animation:draw .59s cubic-bezier(.6,0,.2,1) .43s both}
+.go .me.play .ring-front path{animation-delay:.51s}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .go .me.play .oc{animation:orb 18s linear calc(var(--k)*-3s) infinite}
-.go .me.play .oc b{animation:depth 18s linear calc(var(--k)*-3s) infinite,chipin .7s cubic-bezier(.3,1.5,.5,1) calc(var(--k)*90ms + 2.3s) both}
+.go .me.play .oc b{animation:depth 18s linear calc(var(--k)*-3s) infinite,chipin .29s cubic-bezier(.3,1.5,.5,1) calc(var(--k)*30ms + .62s) both}
 @keyframes orb{0%{offset-distance:0%;z-index:4}49.9%{z-index:4}50%{offset-distance:50%;z-index:1}99.9%{z-index:1}100%{offset-distance:100%;z-index:4}}
 @keyframes depth{0%,50%,100%{scale:.9;opacity:.85}25%{scale:1;opacity:1}75%{scale:.74;opacity:.45}}
 @keyframes chipin{from{transform:scale(0)}to{transform:none}}
-.go .me.play .live{animation:up .9s var(--e) 2.8s both}
-.go .me.play .live .dot{animation:ping 2s ease-out 3.4s infinite}
-.go .me.play .strip::before{animation:sx 1.4s cubic-bezier(.77,0,.18,1) 2.6s both}
+.go .me.play .live{animation:up .38s var(--e) .76s both}
+.go .me.play .live .dot{animation:ping 2s ease-out .92s infinite}
+.go .me.play .strip::before{animation:sx .59s cubic-bezier(.77,0,.18,1) .7s both}
 @keyframes sx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.go .me.play .fs{animation:wipe .9s cubic-bezier(.77,0,.18,1) calc(var(--f)*120ms + 2.9s) both}
+.go .me.play .fs{animation:wipe .38s cubic-bezier(.77,0,.18,1) calc(var(--f)*40ms + .78s) both}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-10px)}to{clip-path:inset(0 0 0 0);transform:none}}
 
 /* ---------- story ---------- */
