@@ -61,6 +61,62 @@
   to = "/og.jpg"
   status = 301
 
+# Older addresses Google still asks for (Search Console "Not found (404)", Dec 31).
+# The Next.js site's generated icons
+[[redirects]]
+  from = "/icon"
+  to = "/favicon.svg"
+  status = 301
+
+[[redirects]]
+  from = "/apple-icon"
+  to = "/apple-touch-icon.png"
+  status = 301
+
+[[redirects]]
+  from = "/manifest.json"
+  to = "/manifest.webmanifest"
+  status = 301
+
+# The 2024 Vite site's sitemap and logo
+[[redirects]]
+  from = "/sitemap.txt"
+  to = "/sitemap.xml"
+  status = 301
+
+[[redirects]]
+  from = "/logo.svg"
+  to = "/favicon.svg"
+  status = 301
+
+# Files of the old sites that have no new version (3D models, tool icons,
+# old script bundles, the old AI chat endpoint). Answer 410 Gone so search
+# engines drop them for good. /assets/images/* is matched above first.
+[[redirects]]
+  from = "/assets/*"
+  to = "/404.html"
+  status = 410
+
+[[redirects]]
+  from = "/desktop_pc/*"
+  to = "/404.html"
+  status = 410
+
+[[redirects]]
+  from = "/planet/*"
+  to = "/404.html"
+  status = 410
+
+[[redirects]]
+  from = "/_next/*"
+  to = "/404.html"
+  status = 410
+
+[[redirects]]
+  from = "/api/*"
+  to = "/404.html"
+  status = 410
+
 # The sitemap is written by Netlify's sitemap plugin after each build.
 # Leave the not-found page out of it.
 [[plugins]]
