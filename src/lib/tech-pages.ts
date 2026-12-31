@@ -47,7 +47,7 @@ export const techPages: TechPage[] = [
     ],
     proof: [
       work,
-      { text: 'Eleven apps I built on my own, all live', href: '/#own-apps' },
+      { text: 'Twelve apps I built on my own, all live', href: '/#own-apps' },
       { text: 'Kickstand: SaaS starter kit with sign-up, teams, roles and Stripe billing (NestJS, Next.js, Postgres)', href: 'https://kickstand-demo.vercel.app' },
     ],
     serviceType: 'Full-stack web development',
@@ -135,6 +135,7 @@ export const techPages: TechPage[] = [
     proof: [
       { text: 'Epoch AI Learning: study site for a 36-week AI engineering plan, built with Next.js 15', href: 'https://epoch-ai-learning.vercel.app' },
       { text: 'Kinora: IPTV player with a Next.js site', href: 'https://kinora-iptv.vercel.app' },
+      { text: 'Shardwise: system design learning site with sign-in, built with Next.js and Postgres', href: 'https://shardwise-system.vercel.app' },
       { text: 'Docent and Kickstand: NestJS, Next.js and Postgres', href: '/#own-apps' },
     ],
     serviceType: 'Next.js web development',

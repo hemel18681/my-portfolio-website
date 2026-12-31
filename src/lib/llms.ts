@@ -22,6 +22,7 @@ export const apps: App[] = [
   { name: 'Docent', about: 'AI chatbot that answers questions from your documents and shows the passage each answer came from. NestJS, Next.js and Postgres with pgvector.', site: 'https://docent-ai-demo.vercel.app' },
   { name: 'Kickstand', about: 'SaaS starter kit with sign-up, teams, roles and Stripe billing, ready to build a product on. NestJS, Next.js and Postgres.', site: 'https://kickstand-demo.vercel.app' },
   { name: 'Slotted', about: 'Booking app for appointments. Customers pick a service, a person and a time, and the team runs the day from a calendar.', site: 'https://slotted-booking-demo.vercel.app' },
+  { name: 'Shardwise', about: 'System design learning site where you fix failing systems: 45 lessons in nine stages, practice problems, an incident room and diagrams you can break. Next.js and Postgres.', site: 'https://shardwise-system.vercel.app' },
   { name: 'Kinora', about: 'IPTV player for Android phones and TVs in Kotlin, an iPhone app in SwiftUI, and a Next.js site.', site: 'https://kinora-iptv.vercel.app' },
   { name: 'Gleaner', about: 'Tracks prices and stock on websites and sends an alert to Slack or Discord when something changes.', site: 'https://gleaner-demo.vercel.app' },
   { name: 'Coin Slice', about: 'Private expense tracker for Android and iPhone, native in Kotlin with Compose and in SwiftUI. Spending, accounts, cards, loans and investments, with an encrypted backup to your own Google Drive.', site: 'https://coin-slice.vercel.app' },
